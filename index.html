@@ -1,30 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Home</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lvtierne // elsewhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --border: #222222;
+      --text-main: #ededed;
+      --text-muted: #777777;
+      --accent: #ffffff;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 8rem;
+      line-height: 1.6;
+    }
+
+    /* --- HEADER & STATUS BAR --- */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: #10b981;
+      border-radius: 50%;
+      margin-right: 6px;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .key-hint {
+      font-size: 0.65rem;
+      border: 1px solid var(--border);
+      padding: 1px 4px;
+      border-radius: 3px;
+      margin-left: 4px;
+      color: #555;
+    }
+
+    /* --- HERO / BIO --- */
+    .hero {
+      padding: 5rem 0;
+    }
+
+    .hero h1 {
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 480px;
+    }
+
+    .strengths {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+
+    .tag:hover, .tag.active {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    /* --- SECTIONS --- */
+    section {
+      margin-top: 4rem;
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* --- DYNAMIC PROJECTS --- */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .project-list:hover .project-card {
+      opacity: 0.4;
+    }
+
+    .project-list .project-card:hover {
+      opacity: 1;
+      transform: translateX(6px);
+    }
+
+    .project-info h3 {
+      font-size: 1rem;
+      font-weight: 400;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .project-meta {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* --- FIELD NOTES (PHOTO GRID) --- */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-item {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(40%) contrast(1.05) brightness(0.85);
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.03);
+      filter: grayscale(0%) contrast(1) brightness(1);
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 0.75rem 0.6rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: #ccc;
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-item:hover .photo-caption {
+      opacity: 1;
+      color: #fff;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      margin-top: 6rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 600px) {
+      .key-hint { display: none; }
+      .project-card { flex-direction: column; gap: 0.5rem; }
+      .project-meta { margin-left: 0; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="home">
-            <h1>Welcome to My Portfolio</h1>
-            <p>Hello! I am Laynie Tierney, a DevSecOps/Cloud Engineer and Computer Scientist. Welcome to my portfolio website.</p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2025 Laynie Tierney. All rights reserved.</p>
-    </footer>
+
+  <!-- TOP STATUS BAR -->
+  <header>
+    <div>
+      <span class="status-dot"></span>
+      <span id="location-code">HND</span> // <span id="live-clock">00:00:00</span>
+    </div>
+    <nav>
+      <a href="#work">work<span class="key-hint">1</span></a>
+      <a href="#elsewhere">elsewhere<span class="key-hint">2</span></a>
+      <a href="https://github.com/lvtierne" id="github-nav" target="_blank">@lvtierne ↗<span class="key-hint">G</span></a>
+    </nav>
+  </header>
+
+  <!-- BIO & CLEAN TAG BAR -->
+  <div class="hero">
+    <h1>currently coding from somewhere else.</h1>
+    <p>computer science & software engineering. building clean architecture, resilient backend systems, and low-latency tools.</p>
+    
+    <div class="strengths" id="filter-container">
+      <span class="tag active" data-filter="all">all</span>
+      <span class="tag" data-filter="c">c</span>
+      <span class="tag" data-filter="c++">c++</span>
+      <span class="tag" data-filter="python">python</span>
+      <span class="tag" data-filter="bash">bash</span>
+      <span class="tag" data-filter="linux">linux</span>
+    </div>
+  </div>
+
+  <!-- 01 // CODE & PROJECTS -->
+  <section id="work">
+    <div class="section-title">
+      <span>01 // selected architecture</span>
+      <span id="repo-status">github.com/lvtierne</span>
+    </div>
+    <div class="project-list" id="project-container">
+      <!-- Dynamically populated by JS -->
+    </div>
+  </section>
+
+  <!-- 02 // TRAVEL & FIELD NOTES -->
+  <section id="elsewhere">
+    <div class="section-title">
+      <span>02 // field notes</span>
+      <span>visual log</span>
+    </div>
+    <div class="photo-grid">
+      <!-- Replace the 'src' URLs with your own travel photos -->
+      <div class="photo-item">
+        <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80" alt="Tokyo">
+        <div class="photo-caption">
+          <span>HND</span>
+          <span>35.6762° N, 139.6503° E</span>
+        </div>
+      </div>
+      <div class="photo-item">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80" alt="London">
+        <div class="photo-caption">
+          <span>LHR</span>
+          <span>51.5072° N, 0.1276° W</span>
+        </div>
+      </div>
+      <div class="photo-item">
+        <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=800&q=80" alt="Swiss Alps">
+        <div class="photo-caption">
+          <span>ZRH</span>
+          <span>46.8182° N, 8.2275° E</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>compiled cleanly.</span>
+    <span>press [G] for github</span>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. CONFIGURATION 
+    // ==========================================
+    const CONFIG = {
+      githubUsername: 'lvtierne',
+      currentAirportCode: 'TYO',  // <-- Update when you travel (e.g., CDG, JFK, LHR)
+      timeZone: 'Asia/Tokyo',     // <-- Update to your current timezone
+      fallbackProjects: [
+        {
+          name: 'socket-router',
+          description: 'lightweight packet router and network interface analyzer using raw sockets.',
+          language: 'C',
+          html_url: 'https://github.com/lvtierne'
+        },
+        {
+          name: 'rhel-setup-daemon',
+          description: 'lightweight automation engine and security-hardening bootstrap tool for rhel boxes.',
+          language: 'Shell',
+          html_url: 'https://github.com/lvtierne'
+        },
+        {
+          name: 'kernel-perf-tracker',
+          description: 'custom collector for monitoring thread latencies, memory footprint, and sysctl settings.',
+          language: 'C++',
+          html_url: 'https://github.com/lvtierne'
+        },
+        {
+          name: 'net-topology-mapper',
+          description: 'scans open subnets, aggregates network hops, and visualizes route maps.',
+          language: 'Python',
+          html_url: 'https://github.com/lvtierne'
+        }
+      ]
+    };
+
+    // Set header links & location
+    document.getElementById('location-code').textContent = CONFIG.currentAirportCode;
+    document.getElementById('github-nav').href = `https://github.com/${CONFIG.githubUsername}`;
+
+    // ==========================================
+    // 2. LIVE TIMEZONE CLOCK
+    // ==========================================
+    function updateClock() {
+      try {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('en-US', {
+          timeZone: CONFIG.timeZone,
+          hour12: false,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+        document.getElementById('live-clock').textContent = timeString;
+      } catch (e) {
+        document.getElementById('live-clock').textContent = new Date().toLocaleTimeString();
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ==========================================
+    // 3. DYNAMIC GITHUB REPO FETCHER & FILTER
+    // ==========================================
+    let allRepos = [];
+
+    function formatLanguage(lang) {
+      if (!lang) return 'code';
+      const lower = lang.toLowerCase();
+      return lower === 'shell' ? 'bash' : lower;
+    }
+
+    function renderProjects(repos) {
+      const container = document.getElementById('project-container');
+      container.innerHTML = '';
+
+      if (repos.length === 0) {
+        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem; padding: 1rem 0;">no repositories matching that filter yet.</p>`;
+        return;
+      }
+
+      repos.forEach(repo => {
+        const card = document.createElement('a');
+        card.href = repo.html_url;
+        card.target = '_blank';
+        card.className = 'project-card';
+        card.innerHTML = `
+          <div class="project-info">
+            <h3>${repo.name.toLowerCase()}</h3>
+            <p>${(repo.description || 'clean architecture & implementation.').toLowerCase()}</p>
+          </div>
+          <div class="project-meta">
+            ${formatLanguage(repo.language)} ↗
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function fetchGitHubRepos() {
+      try {
+        const res = await fetch(`https://api.github.com/users/${CONFIG.githubUsername}/repos?sort=updated&per_page=12`);
+        if (!res.ok) throw new Error('API limit or user not found');
+        const data = await res.json();
+        allRepos = data.filter(r => !r.fork).slice(0, 6);
+        if (allRepos.length === 0) allRepos = CONFIG.fallbackProjects;
+      } catch (err) {
+        allRepos = CONFIG.fallbackProjects;
+      }
+      renderProjects(allRepos);
+    }
+
+    fetchGitHubRepos();
+
+    // Filter tags interaction
+    document.getElementById('filter-container').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('tag')) return;
+      document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+
+      const filter = e.target.getAttribute('data-filter').toLowerCase();
+      if (filter === 'all') {
+        renderProjects(allRepos);
+      } else if (filter === 'bash') {
+        // GitHub API labels Bash scripts as 'Shell'
+        const filtered = allRepos.filter(r => {
+          const lang = (r.language || '').toLowerCase();
+          return lang === 'bash' || lang === 'shell';
+        });
+        renderProjects(filtered);
+      } else if (filter === 'linux') {
+        const filtered = allRepos.filter(r => {
+          const lang = (r.language || '').toLowerCase();
+          const text = `${r.name} ${r.description || ''}`.toLowerCase();
+          return lang === 'shell' || lang === 'bash' || lang === 'c' || text.includes('rhel') || text.includes('linux') || text.includes('kernel');
+        });
+        renderProjects(filtered);
+      } else {
+        const filtered = allRepos.filter(r => (r.language || '').toLowerCase() === filter);
+        renderProjects(filtered);
+      }
+    });
+
+    // ==========================================
+    // 4. INTUITIVE KEYBOARD SHORTCUTS
+    // ==========================================
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === '1') document.getElementById('work').scrollIntoView();
+      if (e.key === '2') document.getElementById('elsewhere').scrollIntoView();
+      if (e.key.toLowerCase() === 'g') window.open(`https://github.com/${CONFIG.githubUsername}`, '_blank');
+    });
+  </script>
 </body>
 </html>
